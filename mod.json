@@ -124,7 +124,7 @@
       "type": "bool",
       "name": "Recolor Layout Blocks",
       "description": "With <cg>Theme Colors</c> on, also sets the built-in <cy>Obj</c> channel (1004) so default blocks match the preset.",
-      "default": true
+      "default": false
     },
     "deco-editor-layer": {
       "type": "int",
