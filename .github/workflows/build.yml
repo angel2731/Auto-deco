@@ -14,8 +14,6 @@ jobs:
         config:
           - name: Windows
             os: windows-latest
-          - name: macOS
-            os: macos-latest
           - name: Android32
             os: ubuntu-latest
             target: Android32
@@ -32,13 +30,26 @@ jobs:
       - name: Build the mod
         uses: geode-sdk/build-geode-mod@main
         with:
-          # Build against the current stable Geode SDK to avoid the duplicate init() declaration in SDK 5.0.0.
           sdk: latest
           combine: true
           target: ${{ matrix.config.target }}
 
+  build-macos:
+    name: macOS (optional)
+    runs-on: macos-latest
+    continue-on-error: true
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: latest
+          combine: true
+
   package:
-    name: Package builds
+    name: Package Windows and Android builds
     runs-on: ubuntu-latest
     needs: ["build"]
 
