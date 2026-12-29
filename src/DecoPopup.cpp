@@ -34,7 +34,7 @@ ToggleDef const kToggles[] = {
     {"Background",    "opt-v2-background",&autodeco::Options::background,   false},
 
     {"Theme Colors",  "opt-v2-colors",    &autodeco::Options::colors,       false},
-    {"Selected Only", "opt-v2-selected",  &autodeco::Options::selectedOnly, false},
+    {"Selected Only", "opt-v2-selected",  &autodeco::Options::selectedOnly, true},
     {"Replace Last",  "opt-v2-replace",   &autodeco::Options::replaceLast,  true},
 };
 constexpr size_t kToggleCount = sizeof(kToggles) / sizeof(kToggles[0]);
