@@ -42,7 +42,7 @@ struct Options {
     bool colors      = true;    // add colour triggers that apply the palette
 
     // UI-level flags (used by the editor bridge, ignored by the generator)
-    bool selectedOnly = false;
+    bool selectedOnly = true;
     bool replaceLast  = true;
 
     int  baseChannel   = 981;   // deco colour channels: base .. base+5
