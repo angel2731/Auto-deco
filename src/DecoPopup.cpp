@@ -23,19 +23,19 @@ struct ToggleDef {
 
 // 3 columns x 4 rows
 ToggleDef const kToggles[] = {
-    {"Outlines",      "opt-outlines",     &autodeco::Options::outlines,     true},
-    {"Glow",          "opt-glow",         &autodeco::Options::glow,         true},
-    {"Top Decor",     "opt-top",          &autodeco::Options::topDecor,     true},
-    {"Ground Decor",  "opt-ground",       &autodeco::Options::groundDecor,  true},
+    {"Outlines",      "opt-v2-outlines",  &autodeco::Options::outlines,     false},
+    {"Glow",          "opt-v2-glow",      &autodeco::Options::glow,         false},
+    {"Top Decor",     "opt-v2-top",       &autodeco::Options::topDecor,     true},
+    {"Ground Decor",  "opt-v2-ground",    &autodeco::Options::groundDecor,  false},
 
-    {"Hanging Decor", "opt-hang",         &autodeco::Options::hangDecor,    true},
-    {"Side Decor",    "opt-side",         &autodeco::Options::sideDecor,    false},
-    {"Props",         "opt-props",        &autodeco::Options::props,        true},
-    {"Background",    "opt-background",   &autodeco::Options::background,   true},
+    {"Hanging Decor", "opt-v2-hang",      &autodeco::Options::hangDecor,    true},
+    {"Side Decor",    "opt-v2-side",      &autodeco::Options::sideDecor,    false},
+    {"Props",         "opt-v2-props",     &autodeco::Options::props,        true},
+    {"Background",    "opt-v2-background",&autodeco::Options::background,   false},
 
-    {"Theme Colors",  "opt-colors",       &autodeco::Options::colors,       true},
-    {"Selected Only", "opt-selected",     &autodeco::Options::selectedOnly, false},
-    {"Replace Last",  "opt-replace",      &autodeco::Options::replaceLast,  true},
+    {"Theme Colors",  "opt-v2-colors",    &autodeco::Options::colors,       true},
+    {"Selected Only", "opt-v2-selected",  &autodeco::Options::selectedOnly, false},
+    {"Replace Last",  "opt-v2-replace",   &autodeco::Options::replaceLast,  true},
 };
 constexpr size_t kToggleCount = sizeof(kToggles) / sizeof(kToggles[0]);
 
