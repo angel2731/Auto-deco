@@ -31,14 +31,14 @@ struct Options {
     float    density = 0.6f;    // 0..1
     uint32_t seed = 1;
 
-    bool outlines    = true;
-    bool glow        = true;
+    bool outlines    = false;
+    bool glow        = false;
     bool topDecor    = true;
-    bool groundDecor = true;
+    bool groundDecor = false;
     bool hangDecor   = true;
     bool sideDecor   = false;
     bool props       = true;
-    bool background  = true;
+    bool background  = false;
     bool colors      = true;    // add colour triggers that apply the palette
 
     // UI-level flags (used by the editor bridge, ignored by the generator)
@@ -46,7 +46,7 @@ struct Options {
     bool replaceLast  = true;
 
     int  baseChannel   = 981;   // deco colour channels: base .. base+5
-    bool recolorLayout = true;  // also colour the built-in "Obj" channel (default blocks)
+    bool recolorLayout = false;  // also colour the built-in "Obj" channel (default blocks)
     int  editorLayer   = 0;     // 0 = leave on the default editor layer
     int  maxObjects    = 8000;
 };
