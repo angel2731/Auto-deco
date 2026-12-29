@@ -28,12 +28,12 @@ ToggleDef const kToggles[] = {
     {"Top Decor",     "opt-v2-top",       &autodeco::Options::topDecor,     true},
     {"Ground Decor",  "opt-v2-ground",    &autodeco::Options::groundDecor,  false},
 
-    {"Hanging Decor", "opt-v2-hang",      &autodeco::Options::hangDecor,    true},
+    {"Hanging Decor", "opt-v2-hang",      &autodeco::Options::hangDecor,    false},
     {"Side Decor",    "opt-v2-side",      &autodeco::Options::sideDecor,    false},
-    {"Props",         "opt-v2-props",     &autodeco::Options::props,        true},
+    {"Props",         "opt-v2-props",     &autodeco::Options::props,        false},
     {"Background",    "opt-v2-background",&autodeco::Options::background,   false},
 
-    {"Theme Colors",  "opt-v2-colors",    &autodeco::Options::colors,       true},
+    {"Theme Colors",  "opt-v2-colors",    &autodeco::Options::colors,       false},
     {"Selected Only", "opt-v2-selected",  &autodeco::Options::selectedOnly, false},
     {"Replace Last",  "opt-v2-replace",   &autodeco::Options::replaceLast,  true},
 };
@@ -89,7 +89,7 @@ void DecoPopup::loadState() {
     auto mod = Mod::get();
     int count = static_cast<int>(autodeco::presets().size());
     m_opt.presetIndex = std::clamp(static_cast<int>(mod->getSavedValue<int64_t>("preset", 0)), 0, count - 1);
-    m_opt.density = std::clamp(static_cast<float>(mod->getSavedValue<double>("density", 0.6)), 0.05f, 1.f);
+    m_opt.density = std::clamp(static_cast<float>(mod->getSavedValue<double>("density", 0.35)), 0.05f, 1.f);
     for (auto const& t : kToggles) m_opt.*(t.member) = mod->getSavedValue<bool>(t.key, t.defaultValue);
     m_opt.seed = randomSeed();
 }
