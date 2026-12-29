@@ -165,7 +165,7 @@ RunResult decorateEditor(Options const& opt) {
         for (auto obj : fresh) {
             obj->setUserObject(kTag, CCInteger::create(runId));
             // Safety net: decoration must never kill the player.
-            if (obj->m_objectType == GameObjectType::Hazard) hazards.push_back(obj);
+            if (obj->m_objectType != GameObjectType::Decoration) hazards.push_back(obj);
             ++created;
         }
     }
